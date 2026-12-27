@@ -221,6 +221,11 @@
 
   // Show overlay and lightbox. If the image is part of a set, add siblings to album array.
   Lightbox.prototype.start = function($link) {
+    // Ignore empty links before changing the current lightbox state.
+    if (!$link.attr('href')) {
+      return;
+    }
+
     var self = this;
 
     // Store trigger element for focus restoration on close
@@ -243,7 +248,7 @@
 
     if (dataLightboxValue) {
       $links = $($link.prop('tagName')).filter(function() {
-        return $(this).attr('data-lightbox') === dataLightboxValue;
+        return $(this).attr('data-lightbox') === dataLightboxValue && $(this).attr('href');
       });
       for (var i = 0; i < $links.length; i++) {
         addToAlbum($($links[i]));
@@ -259,7 +264,7 @@
         // If image is part of a set
         var relValue = $link.attr('rel');
         $links = $($link.prop('tagName')).filter(function() {
-          return $(this).attr('rel') === relValue;
+          return $(this).attr('rel') === relValue && $(this).attr('href');
         });
         for (var j = 0; j < $links.length; j++) {
           addToAlbum($($links[j]));
